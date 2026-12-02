@@ -50,5 +50,4 @@ def describe_term(index: int) -> str:
     lines = [classification, f"太陽黃經 Solar longitude: {longitude}°"]
     if note := SEASONAL_NOTES.get(longitude):
         lines.extend(["", note])
-    lines.extend(["", "資料來源 Source: 香港天文台 Hong Kong Observatory", DETAIL_URL])
     return "\n".join(lines)
