@@ -1,0 +1,32 @@
+name: Python checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          python-version: '3.14'
+      - name: Install project
+        run: uv sync --locked --no-dev
+      - name: Install check tools
+        run: |
+          export UV_TOOL_BIN_DIR="$RUNNER_TEMP/check-tools"
+          uv tool install ruff@latest
+          uv tool install ty@latest
+          echo "$UV_TOOL_BIN_DIR" >> "$GITHUB_PATH"
+      - name: Check formatting
+        run: ruff format --check src
+      - name: Lint
+        run: ruff check src
+      - name: Type-check
+        run: ty check src

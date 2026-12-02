@@ -21,11 +21,12 @@ Do not add automated tests.
 Verify affected behavior manually against HKO and inspect generated calendars with an independent parser.
 Check stable identifiers, date/time handling, serialization, and preservation of existing output on failure as relevant.
 
-Use the formatters and checks:
+Run the formatters and checks from PATH:
 
 ```sh
 ruff format src
 ruff check src
+ty check src
 rumdl fmt README.md AGENTS.md
-actionlint .github/workflows/pages.yml
+actionlint
 ```
