@@ -98,11 +98,10 @@ def render_calendar(terms: Iterable[SolarTerm], *, source: str | None = None) ->
     stamp = datetime.now(UTC)
     calendar = Calendar(
         version="2.0",
+        name="二十四節氣 24 Solar Terms",
         prodid="-//SolarTerms//HKO Solar Terms//EN",
     )
-    calendar.calendar_name = "二十四節氣 24 Solar Terms"
     calendar.color = "seagreen"
-    calendar.add("X-APPLE-CALENDAR-COLOR", "#2E8B57")
     if source:
         calendar.source = source
     for term in terms:
