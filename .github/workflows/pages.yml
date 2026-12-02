@@ -43,7 +43,7 @@ jobs:
           done
           exit 1
       - name: Add subscription page
-        run: cp docs/subscribe.html docs/subscribe.css _site/
+        run: cp docs/index.html docs/subscribe.css _site/
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
@@ -58,7 +58,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}solar_terms.ics
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy calendar
         id: deployment

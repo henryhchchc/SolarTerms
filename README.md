@@ -15,7 +15,7 @@ The terms also help align the traditional Chinese calendar with the solar year: 
 
 ## 📅 Add to your calendar
 
-[Open the subscription page](https://henryhchchc.github.io/SolarTerms/subscribe.html) or copy this URL into your calendar app's **Add calendar by URL** or **Subscribe** option:
+[Open the subscription page](https://henryhchchc.github.io/SolarTerms/) or copy this URL into your calendar app's **Add calendar by URL** or **Subscribe** option:
 
 ```text
 https://henryhchchc.github.io/SolarTerms/solar_terms.ics
