@@ -15,7 +15,7 @@ The terms also help align the traditional Chinese calendar with the solar year: 
 
 ## 📅 Add to your calendar
 
-Copy this URL into your calendar app's **Add calendar by URL** or **Subscribe** option:
+[Open the subscription page](https://henryhchchc.github.io/SolarTerms/subscribe.html) or copy this URL into your calendar app's **Add calendar by URL** or **Subscribe** option:
 
 ```text
 https://henryhchchc.github.io/SolarTerms/solar_terms.ics
@@ -27,7 +27,7 @@ The feed refreshes on January 1, July 1, and when the project changes.
 ## ☀️ What's inside
 
 - **Bilingual titles:** Traditional Chinese followed by English, such as `小寒 Moderate Cold`.
-- **Hong Kong dates:** All-day events with the exact time (UTC+08:00) in their details.
+- **All-day events** include the exact time in their details.
 - **Astronomical background:** Bilingual classifications, solar longitudes, and daylight notes for equinoxes and solstices.
 
 Events leave your day available and include no alarms.
