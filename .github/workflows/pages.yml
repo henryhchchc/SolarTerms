@@ -3,6 +3,13 @@ name: Publish calendar
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**'
+      - 'docs/index.html'
+      - 'docs/subscribe.css'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
   schedule:
     # January 1 and July 1, 08:17 Hong Kong time.

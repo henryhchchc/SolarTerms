@@ -6,12 +6,14 @@ import os
 import re
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 import uuid
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
+from http.client import HTTPException
 from pathlib import Path
 from typing import ClassVar
 
@@ -56,7 +58,7 @@ def fetch_terms(year: int) -> Iterator[SolarTerm]:
             root = ET.fromstring(response.read())
     except ET.ParseError as exc:
         raise ValueError(f"{year}: invalid XML from {source}") from exc
-    except OSError as exc:
+    except (OSError, HTTPException) as exc:
         raise OSError(f"{year}: cannot fetch {source}: {exc}") from exc
 
     if root.tag != f"SolarTerms_{year:04d}":
@@ -144,6 +146,19 @@ def write_calendar(path: Path, contents: bytes) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def source_url(value: str) -> str:
+    url = urllib.parse.urlsplit(value)
+    if (
+        url.scheme not in {"http", "https"}
+        or not url.hostname
+        or url.username is not None
+        or url.port == 0
+        or re.search(r"[\s\\]", value)
+    ):
+        raise argparse.ArgumentTypeError("expected an HTTP(S) URL without credentials")
+    return value
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -162,6 +177,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--source",
+        type=source_url,
         metavar="URL",
         help="set the calendar update URL. Omit to leave the update source unset.",
     )

@@ -77,3 +77,9 @@ a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
+
+code {
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}

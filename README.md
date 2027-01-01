@@ -22,7 +22,7 @@ https://henryhchchc.github.io/SolarTerms/solar_terms.ics
 ```
 
 The calendar covers the current year and the following two years.
-The feed refreshes on January 1, July 1, and when the project changes.
+The feed refreshes on January 1, July 1, and when changes affect the calendar or subscription page.
 
 ## ☀️ What's inside
 
@@ -40,4 +40,5 @@ With uv and Python 3.14+, run from the project directory.
 uv run solar-terms
 ```
 
+If you host your own feed, pass its full HTTP or HTTPS URL with `--source`.
 For usage and options, run `uv run solar-terms --help`.
